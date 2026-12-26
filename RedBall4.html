@@ -768,7 +768,6 @@
             break;
 
           case 'bull_armor': {
-            // Загнутые рога по бокам сверху
             [-1, 1].forEach(dir => {
               ctx.fillStyle = '#64748b';
               ctx.strokeStyle = '#1e293b';
@@ -781,7 +780,6 @@
               ctx.fill(); ctx.stroke();
             });
 
-            // Обычный злой чёрно-синий куб
             ctx.fillStyle = '#182436';
             ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 3;
             roundRectPath(-r, -r, r * 2, r * 2, 9); ctx.fill(); ctx.stroke();
@@ -789,11 +787,9 @@
             drawEyes('#ef4444', -4, 9.8, 5.2, 2.5, 0.8);
             drawSad(11, '#93c5fd', 9.5);
 
-            // Броня поверх куба (налобник и боковые пластины с заклёпками, без закрытия лица)
             ctx.fillStyle = '#9ca3af';
             ctx.strokeStyle = '#1f2937';
             ctx.lineWidth = 2.4;
-            // Верхняя пластина
             ctx.beginPath();
             ctx.moveTo(-r + 1, -r + 1);
             ctx.lineTo(r - 1, -r + 1);
@@ -801,13 +797,11 @@
             ctx.lineTo(-r + 1, -18);
             ctx.closePath();
             ctx.fill(); ctx.stroke();
-            // Боковые пластины брони
             ctx.fillRect(-r + 1, -18, 10, r + 17);
             ctx.strokeRect(-r + 1, -18, 10, r + 17);
             ctx.fillRect(r - 11, -18, 10, r + 17);
             ctx.strokeRect(r - 11, -18, 10, r + 17);
 
-            // Заклёпки
             ctx.fillStyle = '#e5e7eb';
             [
               [-22, -25], [-11, -25], [0, -25], [11, -25], [22, -25],
@@ -935,9 +929,10 @@
             ctx.strokeStyle = '#0284c7'; ctx.lineWidth = 4;
             roundRectPath(-r, -r, r * 2, r * 2, 14); ctx.fill(); ctx.stroke();
             drawElectricBorder(r);
-            ctx.fillStyle = '#facc15';
+            // Красная повязка по глазам (не завязана, без хвостов)
+            ctx.fillStyle = '#ef4444';
             ctx.fillRect(-r + 2, -13 * s, r * 2 - 4, 18 * s);
-            ctx.strokeStyle = '#a16207'; ctx.lineWidth = 2;
+            ctx.strokeStyle = '#7f1d1d'; ctx.lineWidth = 2;
             ctx.strokeRect(-r + 2, -13 * s, r * 2 - 4, 18 * s);
             [-10 * s, 10 * s].forEach(ex => {
               ctx.fillStyle = '#ef4444';
